@@ -1,6 +1,6 @@
 {
     "name": "YoutubeDownloadPiece",
-    "description": "Downloads content from youtube videos as audio or video files.",
+    "description": "从YouTube视频下载音频或视频文件",
     "dependency": {
         "dockerfile": "Dockerfile_youtube"
     },
@@ -15,7 +15,7 @@
         }
     },
     "style": {
-        "node_label": "Youtube Download Piece",
+        "node_label": "Youtube下载",
         "icon_class_name": "fa-solid:download"
     }
 }

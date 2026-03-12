@@ -62,7 +62,7 @@
             "title": "SecretsModel",
             "type": "object"
         },
-        "source_url": "https://github.com/Tauffer-Consulting/social_media_domino_pieces/tree/main/pieces/ImgurDeleteImagePiece"
+        "source_url": "https://github.com/Mockingbird1234/trusted_data_social_media_domino_pieces/tree/main/pieces/ImgurDeleteImagePiece"
     },
     "YoutubeListVideosPiece": {
         "name": "YoutubeListVideosPiece",
@@ -230,7 +230,7 @@
             "title": "SecretsModel",
             "type": "object"
         },
-        "source_url": "https://github.com/Tauffer-Consulting/social_media_domino_pieces/tree/main/pieces/YoutubeListVideosPiece"
+        "source_url": "https://github.com/Mockingbird1234/trusted_data_social_media_domino_pieces/tree/main/pieces/YoutubeListVideosPiece"
     },
     "YoutubeDownloadPiece": {
         "name": "YoutubeDownloadPiece",
@@ -318,7 +318,7 @@
             "type": "object"
         },
         "secrets_schema": null,
-        "source_url": "https://github.com/Tauffer-Consulting/social_media_domino_pieces/tree/main/pieces/YoutubeDownloadPiece"
+        "source_url": "https://github.com/Mockingbird1234/trusted_data_social_media_domino_pieces/tree/main/pieces/YoutubeDownloadPiece"
     },
     "InstagramGetMediaPiece": {
         "name": "InstagramGetMediaPiece",
@@ -535,7 +535,7 @@
             "title": "SecretsModel",
             "type": "object"
         },
-        "source_url": "https://github.com/Tauffer-Consulting/social_media_domino_pieces/tree/main/pieces/InstagramGetMediaPiece"
+        "source_url": "https://github.com/Mockingbird1234/trusted_data_social_media_domino_pieces/tree/main/pieces/InstagramGetMediaPiece"
     },
     "EmailSenderPiece": {
         "name": "EmailSenderPiece",
@@ -736,7 +736,7 @@
             "title": "SecretsModel",
             "type": "object"
         },
-        "source_url": "https://github.com/Tauffer-Consulting/social_media_domino_pieces/tree/main/pieces/EmailSenderPiece"
+        "source_url": "https://github.com/Mockingbird1234/trusted_data_social_media_domino_pieces/tree/main/pieces/EmailSenderPiece"
     },
     "InstagramPostImagePiece": {
         "name": "InstagramPostImagePiece",
@@ -850,7 +850,7 @@
             "title": "SecretsModel",
             "type": "object"
         },
-        "source_url": "https://github.com/Tauffer-Consulting/social_media_domino_pieces/tree/main/pieces/InstagramPostImagePiece"
+        "source_url": "https://github.com/Mockingbird1234/trusted_data_social_media_domino_pieces/tree/main/pieces/InstagramPostImagePiece"
     },
     "ImgurImageUploaderPiece": {
         "name": "ImgurImageUploaderPiece",
@@ -997,6 +997,6 @@
             "title": "SecretsModel",
             "type": "object"
         },
-        "source_url": "https://github.com/Tauffer-Consulting/social_media_domino_pieces/tree/main/pieces/ImgurImageUploaderPiece"
+        "source_url": "https://github.com/Mockingbird1234/trusted_data_social_media_domino_pieces/tree/main/pieces/ImgurImageUploaderPiece"
     }
 }

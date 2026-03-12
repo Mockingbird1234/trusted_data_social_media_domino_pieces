@@ -1,11 +1,11 @@
 {
     "name": "InstagramGetMediaPiece",
-    "description": "Get all media information about the instagram account",
+    "description": "获取Instagram账户的所有媒体信息",
     "tags": [
         "Instagram"
     ],
     "style": {
-        "node_label": "Instagram Get Media",
+        "node_label": "Instagram获取媒体",
         "node_type": "default",
         "node_style": {
             "backgroundColor": "#b3cde8"

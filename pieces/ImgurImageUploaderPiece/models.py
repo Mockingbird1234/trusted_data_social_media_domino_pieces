@@ -7,35 +7,43 @@ class InputModel(BaseModel):
     ImgurImageUploaderPiece input model
     """
     image_path: str = Field(
-        description="The path to your image",
+        description="图像路径",
+        json_schema_extra={"title": "图像路径"}
     )
     image_title: Optional[str] = Field(
         default=None,
-        description="The title for your image",
+        description="图像标题",
+        json_schema_extra={"title": "图像标题"}
     )
     image_description: Optional[str] = Field(
         default=None,
-        description="The description for your image",
+        description="图像描述",
+        json_schema_extra={"title": "图像描述"}
     )
     id_as_output: bool = Field(
         default=True,
-        description="If true, the image id will be returned as an output",
+        description="如果为true，将返回图像ID作为输出",
+        json_schema_extra={"title": "输出图像ID"}
     )
     title_as_output: bool = Field(
         default=True,
-        description="If true, the image title will be returned as an output",
+        description="如果为true，将返回图像标题作为输出",
+        json_schema_extra={"title": "输出图像标题"}
     )
     description_as_output: bool = Field(
         default=True,
-        description="If true, the image description will be returned as an output",
+        description="如果为true，将返回图像描述作为输出",
+        json_schema_extra={"title": "输出图像描述"}
     )
     delete_hash_as_output: bool = Field(
         default=True,
-        description="If true, the image delete hash will be returned as an output",
+        description="如果为true，将返回图像删除哈希值作为输出",
+        json_schema_extra={"title": "输出删除哈希值"}
     )
     url_as_output: bool = Field(
         default=True,
-        description="If true, the image link will be returned as an output",
+        description="如果为true，将返回图像链接作为输出",
+        json_schema_extra={"title": "输出图像链接"}
     )
 
 
@@ -45,22 +53,22 @@ class OutputModel(BaseModel):
     """
     image_id: str = Field(
         default="",
-        description="The image id",
+        description="图像ID",
     )
     image_title: str = Field(
         default="",
-        description="The image title",
+        description="图像标题",
     )
     image_description: str = Field(
         default="",
-        description="The image description",
+        description="图像描述",
     )
     image_delete_hash: str = Field(
-        description="The delete hash for your uploaded image",
+        description="上传图像的删除哈希值",
     )
     image_url: str = Field(
         default=None,
-        description="The URL to your uploaded image",
+        description="上传图像的URL",
     )
 
 
@@ -69,5 +77,5 @@ class SecretsModel(BaseModel):
     ImgurImageUploaderPiece secrets model
     """   
     IMGUR_CLIENT_ID: str = Field(
-        description="The Imgur app client ID"
+        description="Imgur应用的客户端ID"
     )

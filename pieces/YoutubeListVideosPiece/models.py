@@ -31,37 +31,42 @@ class InputModel(BaseModel):
     """
     channel_username: str = Field(
         default=None,
-        description='The username of the Youtube channel.',
+        description='Youtube频道的用户名',
+        json_schema_extra={"title": "频道用户名"}
     )
     max_videos: int = Field(
         default=10,
-        description='The maximum number of videos to be returned',
+        description='要返回的最大视频数量',
         gt=0,
-
+        json_schema_extra={"title": "最大视频数量"}
     )
     published_at_or_after: Optional[date] = Field(
         default=None,
-        description='Filter videos created at or after the specified date'
+        description='筛选在指定日期或之后创建的视频',
+        json_schema_extra={"title": "发布日期之后"}
     )
     published_at_or_before: Optional[date] = Field(
         default=None,
-        description='Filter videos created before or at the specified date'
+        description='筛选在指定日期或之前创建的视频',
+        json_schema_extra={"title": "发布日期之前"}
     )
     order_by: OrderBy = Field(
         default=OrderBy.date,
-        description='The order in which the videos are returned',
+        description='视频返回的排序方式',
         title="Order By",
-
+        json_schema_extra={"title": "排序方式"}
     )
     video_duration: VideoDuration = Field(
         default=VideoDuration.any,
-        description='The duration of the video',
+        description='视频的时长',
         title="Video Duration",
+        json_schema_extra={"title": "视频时长"}
     )
     return_only_urls: bool = Field(
         default=False,
-        description='If True, only the urls of the videos will be returned',
-        title="Return only urls"
+        description='如果为True,则仅返回视频的URL',
+        title="Return only urls",
+        json_schema_extra={"title": "仅返回URL"}
     )
 
 
@@ -71,10 +76,10 @@ class OutputModel(BaseModel):
     """
     message: str = Field(
         default="",
-        description="Output message to log"
+        description="要记录的输出消息"
     )
     videos_list: list = Field(
-        description="A list containing information about videos."
+        description="包含视频信息的列表"
     )
 
 
@@ -83,5 +88,5 @@ class SecretsModel(BaseModel):
     Secrets data for YoutubeListVideosPiece
     """
     YOUTUBE_API_KEY: str = Field(
-        description="The Youtube Data API Key."
+        description="Youtube Data API密钥"
     )

@@ -5,7 +5,10 @@ class InputModel(BaseModel):
     """
     ImgurDeleteImagePiece input model
     """
-    image_delete_hash: str = Field(description="The delete hash of the image you want to delete", )
+    image_delete_hash: str = Field(
+        description="要删除的图像的删除哈希值",
+        json_schema_extra={"title": "图像删除哈希值"}
+    )
 
 
 class OutputModel(BaseModel):
@@ -14,7 +17,7 @@ class OutputModel(BaseModel):
     """
     deletion_status: int = Field(
         default=None,
-        description="The status of the deletion",
+        description="删除状态",
     )
 
 class SecretsModel(BaseModel): 
@@ -22,5 +25,5 @@ class SecretsModel(BaseModel):
     ImgurDeleteImagePiece secrets model
     """   
     IMGUR_ACCESS_TOKEN: str = Field(
-        description="The user access token for the Imgur app"
+        description="Imgur应用的用户访问令牌"
     )

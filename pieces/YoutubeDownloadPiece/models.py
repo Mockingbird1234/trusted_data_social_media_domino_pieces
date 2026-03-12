@@ -12,11 +12,13 @@ class InputModel(BaseModel):
     Input data for YoutubeDownloadPiece
     """
     url: str = Field(
-        description='The url of the video to be downloaded.',  
+        description='要下载的视频的URL',
+        json_schema_extra={"title": "视频URL"}
     )
     output_type: OutputTypeType = Field(
-        description='The type of output file to be downloaded.',
-        default=OutputTypeType.audio,  
+        description='要下载的输出文件类型',
+        default=OutputTypeType.audio,
+        json_schema_extra={"title": "输出文件类型"}
     )
 
 
@@ -26,8 +28,8 @@ class OutputModel(BaseModel):
     """
     message: str = Field(
         default="",
-        description="Output message to log"
+        description="要记录的输出消息"
     )
     file_path: str = Field(
-        description="The path to the downloaded file"
+        description="下载文件的路径"
     )

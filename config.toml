@@ -1,12 +1,12 @@
 [repository]
 # The name of the github organization / person owner, e.g. tauffer-consulting.
 # Must be in lower-case letters
-REGISTRY_NAME = "tauffer-consulting"
+REGISTRY_NAME = "mockingbird1234"
 
 # The name of this Pieces repository
-REPOSITORY_NAME = "social_media_domino_pieces"
-REPOSITORY_LABEL = "Social Media Domino Pieces"
+REPOSITORY_NAME = "trusted_data_social_media_domino_pieces"
+REPOSITORY_LABEL = "社交媒体 Domino Pieces"
 
 # The version of this Pieces release
 # Attention: changing this will create a new release
-VERSION = "0.5.4"
+VERSION = "0.0.1"

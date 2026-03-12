@@ -1,6 +1,6 @@
 {
     "name": "EmailSenderPiece",
-    "description": "Email sender",
+    "description": "发送电子邮件",
     "container_resources": {
         "use_gpu": false,
         "requests": {
@@ -13,7 +13,7 @@
         }
     },
     "style": {
-        "node_label": "Email sender Piece",
+        "node_label": "邮件发送",
         "icon_class_name": "fa-solid:envelope",
         "use_icon": true
     }

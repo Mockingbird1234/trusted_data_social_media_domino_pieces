@@ -1,12 +1,12 @@
 {
     "name": "ImgurImageUploaderPiece",
-    "description": "This Piece upload an image to Imgur.",
+    "description": "将图片上传到Imgur",
     "dependency": {
         "requirements_file": "requirements.txt"
     },
     
     "style": {
-        "node_label": "Imgur Image Uploader Piece",
+        "node_label": "Imgur图片上传",
         "icon_class_name": "fa-solid:file-upload"
     }
 }

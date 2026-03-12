@@ -1,11 +1,11 @@
 {
     "name": "InstagramPostImagePiece",
-    "description": "Publish an image to an Instagram account",
+    "description": "将图片发布到Instagram账户",
     "tags": [
         "Instagram"
     ],
     "style": {
-        "node_label": "Instagram Post Image Piece",
+        "node_label": "Instagram发布图片",
         "node_type": "default",
         "node_style": {
             "backgroundColor": "#b3cde8"

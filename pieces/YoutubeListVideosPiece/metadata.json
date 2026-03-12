@@ -1,6 +1,6 @@
 {
     "name": "YoutubeListVideosPiece",
-    "description": "List videos from youtube channel.",
+    "description": "列出YouTube频道的视频",
     "dependency": {
         "dockerfile": "Dockerfile_youtube"
     },
@@ -15,7 +15,7 @@
         }
     },
     "style": {
-        "node_label": "Youtube list videos",
+        "node_label": "Youtube视频列表",
         "icon_class_name": "fa-brands:youtube"
     }
 }

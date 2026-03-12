@@ -8,20 +8,23 @@ class InputModel(BaseModel):
     """
     image_url: str = Field(
         ...,
-        description="public URL of the image",
+        description="图片的公开URL",
+        json_schema_extra={"title": "图片URL"}
     )
     caption: str = Field(
         default="",
-        description="post caption"
+        description="帖子标题",
+        json_schema_extra={"title": "帖子标题"}
     )
     hashtags: List[str] = Field(
         default=[],
-        description="Optional hashtags to attach to caption footer"
+        description="附加到标题底部的可选标签",
+        json_schema_extra={"title": "标签"}
     )
     facebook_page_name: str = Field(
         ...,
-        description = "Facebook page connected to the Instagram account",
-        
+        description = "连接到Instagram账户的Facebook页面",
+        json_schema_extra={"title": "Facebook页面名称"}
     )
 
 class OutputModel(BaseModel):
@@ -30,13 +33,13 @@ class OutputModel(BaseModel):
     """
     message: str = Field(
         default="",
-        description="output message to log"
+        description="要记录的输出消息"
     )
     post_id: str = Field(
-        description="post ID"
+        description="帖子ID"
     )
     post_link: str = Field(
-        description="post link"
+        description="帖子链接"
     )
 
 
@@ -46,13 +49,13 @@ class SecretsModel(BaseModel):
     """
     INSTAGRAM_APP_ID: str = Field(
         ...,
-        description = "ID from a Facebook App"
+        description = "来自Facebook应用的ID"
     )
     INSTAGRAM_APP_SECRET: str = Field(
         ...,
-        description = "secret from a Facebook App"
+        description = "来自Facebook应用的密钥"
     )
     INSTAGRAM_ACCESS_TOKEN: str = Field(
         ...,
-        description="access_token getted from a Facebook App"
+        description="从Facebook应用获取的访问令牌"
     )

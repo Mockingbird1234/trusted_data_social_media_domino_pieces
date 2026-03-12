@@ -1,12 +1,12 @@
 {
     "name": "ImgurDeleteImagePiece",
-    "description": "This Piece deletes an image from Imgur.",
+    "description": "从Imgur删除图片",
     "dependency": {
         "requirements_file": "requirements.txt"
     },
     
     "style": {
-        "node_label": "Imgur Image Delete Piece",
+        "node_label": "Imgur图片删除",
         "icon_class_name": "uil:image-slash"
     }
 }
