@@ -5,46 +5,46 @@
             "requirements_file": "requirements.txt"
         },
         "pieces": [
-            "ImgurDeleteImagePiece",
-            "ImgurImageUploaderPiece"
+            "ImgurImageUploaderPiece",
+            "ImgurDeleteImagePiece"
         ],
         "secrets": [
             "IMGUR_ACCESS_TOKEN",
             "IMGUR_CLIENT_ID"
         ],
-        "source_image": "ghcr.io/mockingbird1234/trusted_data_social_media_domino_pieces:development-group0"
+        "source_image": "ghcr.io/mockingbird1234/trusted_data_social_media_domino_pieces:0.0.1-group0"
     },
     "group1": {
-        "dependency": {
-            "dockerfile": "Dockerfile_youtube",
-            "requirements_file": null
-        },
-        "pieces": [
-            "YoutubeListVideosPiece",
-            "YoutubeDownloadPiece"
-        ],
-        "secrets": [
-            "YOUTUBE_API_KEY"
-        ],
-        "source_image": "ghcr.io/mockingbird1234/trusted_data_social_media_domino_pieces:development-group1"
-    },
-    "group2": {
         "dependency": {
             "dockerfile": null,
             "requirements_file": null
         },
         "pieces": [
             "InstagramGetMediaPiece",
-            "EmailSenderPiece",
-            "InstagramPostImagePiece"
+            "InstagramPostImagePiece",
+            "EmailSenderPiece"
         ],
         "secrets": [
-            "INSTAGRAM_ACCESS_TOKEN",
             "INSTAGRAM_APP_SECRET",
-            "EMAIL_SENDER_PASSWORD",
             "EMAIL_SENDER_ACCOUNT",
-            "INSTAGRAM_APP_ID"
+            "EMAIL_SENDER_PASSWORD",
+            "INSTAGRAM_APP_ID",
+            "INSTAGRAM_ACCESS_TOKEN"
         ],
-        "source_image": "ghcr.io/mockingbird1234/trusted_data_social_media_domino_pieces:development-group2"
+        "source_image": "ghcr.io/mockingbird1234/trusted_data_social_media_domino_pieces:0.0.1-group1"
+    },
+    "group2": {
+        "dependency": {
+            "dockerfile": "Dockerfile_youtube",
+            "requirements_file": null
+        },
+        "pieces": [
+            "YoutubeDownloadPiece",
+            "YoutubeListVideosPiece"
+        ],
+        "secrets": [
+            "YOUTUBE_API_KEY"
+        ],
+        "source_image": "ghcr.io/mockingbird1234/trusted_data_social_media_domino_pieces:0.0.1-group2"
     }
 }
