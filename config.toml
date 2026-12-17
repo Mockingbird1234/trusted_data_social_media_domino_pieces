@@ -5,7 +5,7 @@ REGISTRY_NAME = "mockingbird1234"
 
 # The name of this Pieces repository
 REPOSITORY_NAME = "trusted_data_social_media_domino_pieces"
-REPOSITORY_LABEL = "社交媒体 Domino Pieces"
+REPOSITORY_LABEL = "跨平台接口"
 
 # The version of this Pieces release
 # Attention: changing this will create a new release
