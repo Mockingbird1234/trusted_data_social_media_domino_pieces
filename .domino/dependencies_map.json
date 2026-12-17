@@ -5,16 +5,16 @@
             "requirements_file": null
         },
         "pieces": [
+            "InstagramGetMediaPiece",
             "EmailSenderPiece",
-            "InstagramPostImagePiece",
-            "InstagramGetMediaPiece"
+            "InstagramPostImagePiece"
         ],
         "secrets": [
-            "EMAIL_SENDER_ACCOUNT",
-            "EMAIL_SENDER_PASSWORD",
             "INSTAGRAM_APP_ID",
-            "INSTAGRAM_APP_SECRET",
-            "INSTAGRAM_ACCESS_TOKEN"
+            "EMAIL_SENDER_ACCOUNT",
+            "INSTAGRAM_ACCESS_TOKEN",
+            "EMAIL_SENDER_PASSWORD",
+            "INSTAGRAM_APP_SECRET"
         ],
         "source_image": "ghcr.io/mockingbird1234/trusted_data_social_media_domino_pieces:dev-group0"
     },
@@ -38,8 +38,8 @@
             "requirements_file": "requirements.txt"
         },
         "pieces": [
-            "ImgurDeleteImagePiece",
-            "ImgurImageUploaderPiece"
+            "ImgurImageUploaderPiece",
+            "ImgurDeleteImagePiece"
         ],
         "secrets": [
             "IMGUR_CLIENT_ID",

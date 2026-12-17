@@ -1,789 +1,4 @@
 {
-    "EmailSenderPiece": {
-        "name": "EmailSenderPiece",
-        "dependency": {
-            "dockerfile": null,
-            "requirements_file": null
-        },
-        "tags": [],
-        "style": {
-            "node_label": "\u90ae\u4ef6\u53d1\u9001",
-            "node_type": "default",
-            "node_style": {
-                "backgroundColor": "#ebebeb"
-            },
-            "useIcon": true,
-            "icon_class_name": "fa-solid:envelope",
-            "iconStyle": {
-                "cursor": "pointer"
-            },
-            "use_icon": true
-        },
-        "description": "\u53d1\u9001\u7535\u5b50\u90ae\u4ef6",
-        "container_resources": {
-            "use_gpu": false,
-            "requests": {
-                "cpu": 100,
-                "memory": 128
-            },
-            "limits": {
-                "cpu": 500,
-                "memory": 200
-            }
-        },
-        "input_schema": {
-            "$defs": {
-                "InnerArgModel": {
-                    "description": "Inner argument model to use in the body and subject texts",
-                    "properties": {
-                        "arg_name": {
-                            "title": "Arg Name",
-                            "type": "string"
-                        },
-                        "arg_value": {
-                            "anyOf": [
-                                {
-                                    "type": "string"
-                                },
-                                {
-                                    "type": "null"
-                                }
-                            ],
-                            "default": "arg value",
-                            "title": "Arg Value"
-                        }
-                    },
-                    "required": [
-                        "arg_name"
-                    ],
-                    "title": "InnerArgModel",
-                    "type": "object"
-                },
-                "ProviderType": {
-                    "enum": [
-                        "gmail",
-                        "outlook",
-                        "office365",
-                        "yahoo"
-                    ],
-                    "title": "ProviderType",
-                    "type": "string"
-                }
-            },
-            "description": "Input data for EmailSenderPiece",
-            "properties": {
-                "email_provider": {
-                    "allOf": [
-                        {
-                            "$ref": "#/$defs/ProviderType"
-                        }
-                    ],
-                    "default": "gmail",
-                    "description": "\u8981\u4f7f\u7528\u7684\u90ae\u4ef6\u63d0\u4f9b\u5546",
-                    "title": "\u90ae\u4ef6\u63d0\u4f9b\u5546"
-                },
-                "email_receivers": {
-                    "description": "\u90ae\u4ef6\u63a5\u6536\u8005\uff0c\u4ee5\u9017\u53f7\u5206\u9694",
-                    "title": "\u90ae\u4ef6\u63a5\u6536\u8005",
-                    "type": "string"
-                },
-                "email_subject": {
-                    "description": "\u90ae\u4ef6\u4e3b\u9898",
-                    "title": "\u90ae\u4ef6\u4e3b\u9898",
-                    "type": "string"
-                },
-                "subject_args": {
-                    "anyOf": [
-                        {
-                            "items": {
-                                "$ref": "#/$defs/InnerArgModel"
-                            },
-                            "type": "array"
-                        },
-                        {
-                            "type": "null"
-                        }
-                    ],
-                    "default": null,
-                    "description": "\u8981\u63d2\u5165\u90ae\u4ef6\u4e3b\u9898\u7684\u53c2\u6570\u5217\u8868",
-                    "title": "\u4e3b\u9898\u53c2\u6570"
-                },
-                "email_body": {
-                    "description": "\u90ae\u4ef6\u6b63\u6587",
-                    "title": "\u90ae\u4ef6\u6b63\u6587",
-                    "type": "string"
-                },
-                "body_args": {
-                    "anyOf": [
-                        {
-                            "items": {
-                                "$ref": "#/$defs/InnerArgModel"
-                            },
-                            "type": "array"
-                        },
-                        {
-                            "type": "null"
-                        }
-                    ],
-                    "default": null,
-                    "description": "\u8981\u63d2\u5165\u90ae\u4ef6\u6b63\u6587\u7684\u53c2\u6570\u5217\u8868",
-                    "title": "\u6b63\u6587\u53c2\u6570"
-                },
-                "attachment_path": {
-                    "anyOf": [
-                        {
-                            "type": "string"
-                        },
-                        {
-                            "type": "null"
-                        }
-                    ],
-                    "default": null,
-                    "description": "\u9644\u4ef6\u6587\u4ef6\u8def\u5f84",
-                    "title": "\u9644\u4ef6\u8def\u5f84"
-                }
-            },
-            "required": [
-                "email_receivers",
-                "email_subject",
-                "email_body"
-            ],
-            "title": "InputModel",
-            "type": "object"
-        },
-        "output_schema": {
-            "description": "Output data for EmailSenderPiece",
-            "properties": {
-                "message": {
-                    "default": "",
-                    "description": "\u8f93\u51fa\u65e5\u5fd7\u6d88\u606f",
-                    "title": "Message",
-                    "type": "string"
-                },
-                "success": {
-                    "description": "\u90ae\u4ef6\u53d1\u9001\u4efb\u52a1\u7684\u7ed3\u679c",
-                    "title": "Success",
-                    "type": "boolean"
-                },
-                "error": {
-                    "default": "",
-                    "description": "\u9519\u8bef\u6d88\u606f\uff08\u5982\u679c\u6709\uff09",
-                    "title": "Error",
-                    "type": "string"
-                }
-            },
-            "required": [
-                "success"
-            ],
-            "title": "OutputModel",
-            "type": "object"
-        },
-        "secrets_schema": {
-            "description": "Secrets data for EmailSenderPiece",
-            "properties": {
-                "EMAIL_SENDER_ACCOUNT": {
-                    "description": "\u90ae\u4ef6\u53d1\u9001\u8005\u8d26\u6237",
-                    "title": "Email Sender Account",
-                    "type": "string"
-                },
-                "EMAIL_SENDER_PASSWORD": {
-                    "description": "\u90ae\u4ef6\u53d1\u9001\u8005\u5bc6\u7801",
-                    "title": "Email Sender Password",
-                    "type": "string"
-                }
-            },
-            "required": [
-                "EMAIL_SENDER_ACCOUNT",
-                "EMAIL_SENDER_PASSWORD"
-            ],
-            "title": "SecretsModel",
-            "type": "object"
-        },
-        "source_url": "https://github.com/Mockingbird1234/trusted_data_social_media_domino_pieces/tree/main/pieces/EmailSenderPiece"
-    },
-    "InstagramPostImagePiece": {
-        "name": "InstagramPostImagePiece",
-        "dependency": {
-            "dockerfile": null,
-            "requirements_file": null
-        },
-        "tags": [
-            "Instagram"
-        ],
-        "style": {
-            "node_label": "Instagram\u53d1\u5e03\u56fe\u7247",
-            "node_type": "default",
-            "node_style": {
-                "backgroundColor": "#b3cde8"
-            },
-            "useIcon": true,
-            "icon_class_name": "fa-brands:instagram",
-            "iconStyle": {
-                "cursor": "pointer"
-            }
-        },
-        "description": "\u5c06\u56fe\u7247\u53d1\u5e03\u5230Instagram\u8d26\u6237",
-        "input_schema": {
-            "description": "InstagramPostImagePiece input model",
-            "properties": {
-                "image_url": {
-                    "description": "\u56fe\u7247\u7684\u516c\u5f00URL",
-                    "title": "\u56fe\u7247URL",
-                    "type": "string"
-                },
-                "caption": {
-                    "default": "",
-                    "description": "\u5e16\u5b50\u6807\u9898",
-                    "title": "\u5e16\u5b50\u6807\u9898",
-                    "type": "string"
-                },
-                "hashtags": {
-                    "default": [],
-                    "description": "\u9644\u52a0\u5230\u6807\u9898\u5e95\u90e8\u7684\u53ef\u9009\u6807\u7b7e",
-                    "items": {
-                        "type": "string"
-                    },
-                    "title": "\u6807\u7b7e",
-                    "type": "array"
-                },
-                "facebook_page_name": {
-                    "description": "\u8fde\u63a5\u5230Instagram\u8d26\u6237\u7684Facebook\u9875\u9762",
-                    "title": "Facebook\u9875\u9762\u540d\u79f0",
-                    "type": "string"
-                }
-            },
-            "required": [
-                "image_url",
-                "facebook_page_name"
-            ],
-            "title": "InputModel",
-            "type": "object"
-        },
-        "output_schema": {
-            "description": "InstagramPostImagePiece output model",
-            "properties": {
-                "message": {
-                    "default": "",
-                    "description": "\u8981\u8bb0\u5f55\u7684\u8f93\u51fa\u6d88\u606f",
-                    "title": "Message",
-                    "type": "string"
-                },
-                "post_id": {
-                    "description": "\u5e16\u5b50ID",
-                    "title": "Post Id",
-                    "type": "string"
-                },
-                "post_link": {
-                    "description": "\u5e16\u5b50\u94fe\u63a5",
-                    "title": "Post Link",
-                    "type": "string"
-                }
-            },
-            "required": [
-                "post_id",
-                "post_link"
-            ],
-            "title": "OutputModel",
-            "type": "object"
-        },
-        "secrets_schema": {
-            "description": "InstagramPostImagePiece secrets model",
-            "properties": {
-                "INSTAGRAM_APP_ID": {
-                    "description": "\u6765\u81eaFacebook\u5e94\u7528\u7684ID",
-                    "title": "Instagram App Id",
-                    "type": "string"
-                },
-                "INSTAGRAM_APP_SECRET": {
-                    "description": "\u6765\u81eaFacebook\u5e94\u7528\u7684\u5bc6\u94a5",
-                    "title": "Instagram App Secret",
-                    "type": "string"
-                },
-                "INSTAGRAM_ACCESS_TOKEN": {
-                    "description": "\u4eceFacebook\u5e94\u7528\u83b7\u53d6\u7684\u8bbf\u95ee\u4ee4\u724c",
-                    "title": "Instagram Access Token",
-                    "type": "string"
-                }
-            },
-            "required": [
-                "INSTAGRAM_APP_ID",
-                "INSTAGRAM_APP_SECRET",
-                "INSTAGRAM_ACCESS_TOKEN"
-            ],
-            "title": "SecretsModel",
-            "type": "object"
-        },
-        "source_url": "https://github.com/Mockingbird1234/trusted_data_social_media_domino_pieces/tree/main/pieces/InstagramPostImagePiece"
-    },
-    "YoutubeDownloadPiece": {
-        "name": "YoutubeDownloadPiece",
-        "dependency": {
-            "dockerfile": "Dockerfile_youtube",
-            "requirements_file": null
-        },
-        "tags": [],
-        "style": {
-            "node_label": "Youtube\u4e0b\u8f7d",
-            "node_type": "default",
-            "node_style": {
-                "backgroundColor": "#ebebeb"
-            },
-            "useIcon": true,
-            "icon_class_name": "fa-solid:download",
-            "iconStyle": {
-                "cursor": "pointer"
-            }
-        },
-        "description": "\u4eceYouTube\u89c6\u9891\u4e0b\u8f7d\u97f3\u9891\u6216\u89c6\u9891\u6587\u4ef6",
-        "container_resources": {
-            "requests": {
-                "cpu": 100,
-                "memory": 128
-            },
-            "limits": {
-                "cpu": 500,
-                "memory": 512
-            }
-        },
-        "input_schema": {
-            "$defs": {
-                "OutputTypeType": {
-                    "enum": [
-                        "audio",
-                        "video"
-                    ],
-                    "title": "OutputTypeType",
-                    "type": "string"
-                }
-            },
-            "description": "Input data for YoutubeDownloadPiece",
-            "properties": {
-                "url": {
-                    "description": "\u8981\u4e0b\u8f7d\u7684\u89c6\u9891\u7684URL",
-                    "title": "\u89c6\u9891URL",
-                    "type": "string"
-                },
-                "output_type": {
-                    "allOf": [
-                        {
-                            "$ref": "#/$defs/OutputTypeType"
-                        }
-                    ],
-                    "default": "audio",
-                    "description": "\u8981\u4e0b\u8f7d\u7684\u8f93\u51fa\u6587\u4ef6\u7c7b\u578b",
-                    "title": "\u8f93\u51fa\u6587\u4ef6\u7c7b\u578b"
-                }
-            },
-            "required": [
-                "url"
-            ],
-            "title": "InputModel",
-            "type": "object"
-        },
-        "output_schema": {
-            "description": "Output data for YoutubeDownloadPiece",
-            "properties": {
-                "message": {
-                    "default": "",
-                    "description": "\u8981\u8bb0\u5f55\u7684\u8f93\u51fa\u6d88\u606f",
-                    "title": "Message",
-                    "type": "string"
-                },
-                "file_path": {
-                    "description": "\u4e0b\u8f7d\u6587\u4ef6\u7684\u8def\u5f84",
-                    "title": "File Path",
-                    "type": "string"
-                }
-            },
-            "required": [
-                "file_path"
-            ],
-            "title": "OutputModel",
-            "type": "object"
-        },
-        "secrets_schema": null,
-        "source_url": "https://github.com/Mockingbird1234/trusted_data_social_media_domino_pieces/tree/main/pieces/YoutubeDownloadPiece"
-    },
-    "ImgurDeleteImagePiece": {
-        "name": "ImgurDeleteImagePiece",
-        "dependency": {
-            "dockerfile": null,
-            "requirements_file": "requirements.txt"
-        },
-        "tags": [],
-        "style": {
-            "node_label": "Imgur\u56fe\u7247\u5220\u9664",
-            "node_type": "default",
-            "node_style": {
-                "backgroundColor": "#ebebeb"
-            },
-            "useIcon": true,
-            "icon_class_name": "uil:image-slash",
-            "iconStyle": {
-                "cursor": "pointer"
-            }
-        },
-        "description": "\u4eceImgur\u5220\u9664\u56fe\u7247",
-        "input_schema": {
-            "description": "ImgurDeleteImagePiece input model",
-            "properties": {
-                "image_delete_hash": {
-                    "description": "\u8981\u5220\u9664\u7684\u56fe\u50cf\u7684\u5220\u9664\u54c8\u5e0c\u503c",
-                    "title": "\u56fe\u50cf\u5220\u9664\u54c8\u5e0c\u503c",
-                    "type": "string"
-                }
-            },
-            "required": [
-                "image_delete_hash"
-            ],
-            "title": "InputModel",
-            "type": "object"
-        },
-        "output_schema": {
-            "description": "ImgurDeleteImagePiece output model",
-            "properties": {
-                "deletion_status": {
-                    "default": null,
-                    "description": "\u5220\u9664\u72b6\u6001",
-                    "title": "Deletion Status",
-                    "type": "integer"
-                }
-            },
-            "title": "OutputModel",
-            "type": "object"
-        },
-        "secrets_schema": {
-            "description": "ImgurDeleteImagePiece secrets model",
-            "properties": {
-                "IMGUR_ACCESS_TOKEN": {
-                    "description": "Imgur\u5e94\u7528\u7684\u7528\u6237\u8bbf\u95ee\u4ee4\u724c",
-                    "title": "Imgur Access Token",
-                    "type": "string"
-                }
-            },
-            "required": [
-                "IMGUR_ACCESS_TOKEN"
-            ],
-            "title": "SecretsModel",
-            "type": "object"
-        },
-        "source_url": "https://github.com/Mockingbird1234/trusted_data_social_media_domino_pieces/tree/main/pieces/ImgurDeleteImagePiece"
-    },
-    "YoutubeListVideosPiece": {
-        "name": "YoutubeListVideosPiece",
-        "dependency": {
-            "dockerfile": "Dockerfile_youtube",
-            "requirements_file": null
-        },
-        "tags": [],
-        "style": {
-            "node_label": "Youtube\u89c6\u9891\u5217\u8868",
-            "node_type": "default",
-            "node_style": {
-                "backgroundColor": "#ebebeb"
-            },
-            "useIcon": true,
-            "icon_class_name": "fa-brands:youtube",
-            "iconStyle": {
-                "cursor": "pointer"
-            }
-        },
-        "description": "\u5217\u51faYouTube\u9891\u9053\u7684\u89c6\u9891",
-        "container_resources": {
-            "requests": {
-                "cpu": 100,
-                "memory": 128
-            },
-            "limits": {
-                "cpu": 500,
-                "memory": 512
-            }
-        },
-        "input_schema": {
-            "$defs": {
-                "OrderBy": {
-                    "description": "The order in which the videos are returned.",
-                    "enum": [
-                        "date",
-                        "rating",
-                        "relevance",
-                        "title",
-                        "viewCount"
-                    ],
-                    "title": "OrderBy",
-                    "type": "string"
-                },
-                "VideoDuration": {
-                    "description": "The duration of the video.",
-                    "enum": [
-                        "any",
-                        "long",
-                        "medium",
-                        "short"
-                    ],
-                    "title": "VideoDuration",
-                    "type": "string"
-                }
-            },
-            "description": "Input data for YoutubeListVideosPiece",
-            "properties": {
-                "channel_username": {
-                    "default": null,
-                    "description": "Youtube\u9891\u9053\u7684\u7528\u6237\u540d",
-                    "title": "\u9891\u9053\u7528\u6237\u540d",
-                    "type": "string"
-                },
-                "max_videos": {
-                    "default": 10,
-                    "description": "\u8981\u8fd4\u56de\u7684\u6700\u5927\u89c6\u9891\u6570\u91cf",
-                    "exclusiveMinimum": 0,
-                    "title": "\u6700\u5927\u89c6\u9891\u6570\u91cf",
-                    "type": "integer"
-                },
-                "published_at_or_after": {
-                    "anyOf": [
-                        {
-                            "format": "date",
-                            "type": "string"
-                        },
-                        {
-                            "type": "null"
-                        }
-                    ],
-                    "default": null,
-                    "description": "\u7b5b\u9009\u5728\u6307\u5b9a\u65e5\u671f\u6216\u4e4b\u540e\u521b\u5efa\u7684\u89c6\u9891",
-                    "title": "\u53d1\u5e03\u65e5\u671f\u4e4b\u540e"
-                },
-                "published_at_or_before": {
-                    "anyOf": [
-                        {
-                            "format": "date",
-                            "type": "string"
-                        },
-                        {
-                            "type": "null"
-                        }
-                    ],
-                    "default": null,
-                    "description": "\u7b5b\u9009\u5728\u6307\u5b9a\u65e5\u671f\u6216\u4e4b\u524d\u521b\u5efa\u7684\u89c6\u9891",
-                    "title": "\u53d1\u5e03\u65e5\u671f\u4e4b\u524d"
-                },
-                "order_by": {
-                    "allOf": [
-                        {
-                            "$ref": "#/$defs/OrderBy"
-                        }
-                    ],
-                    "default": "date",
-                    "description": "\u89c6\u9891\u8fd4\u56de\u7684\u6392\u5e8f\u65b9\u5f0f",
-                    "title": "\u6392\u5e8f\u65b9\u5f0f"
-                },
-                "video_duration": {
-                    "allOf": [
-                        {
-                            "$ref": "#/$defs/VideoDuration"
-                        }
-                    ],
-                    "default": "any",
-                    "description": "\u89c6\u9891\u7684\u65f6\u957f",
-                    "title": "\u89c6\u9891\u65f6\u957f"
-                },
-                "return_only_urls": {
-                    "default": false,
-                    "description": "\u5982\u679c\u4e3aTrue,\u5219\u4ec5\u8fd4\u56de\u89c6\u9891\u7684URL",
-                    "title": "\u4ec5\u8fd4\u56deURL",
-                    "type": "boolean"
-                }
-            },
-            "title": "InputModel",
-            "type": "object"
-        },
-        "output_schema": {
-            "description": "Output data for YoutubeListVideosPiece",
-            "properties": {
-                "message": {
-                    "default": "",
-                    "description": "\u8981\u8bb0\u5f55\u7684\u8f93\u51fa\u6d88\u606f",
-                    "title": "Message",
-                    "type": "string"
-                },
-                "videos_list": {
-                    "description": "\u5305\u542b\u89c6\u9891\u4fe1\u606f\u7684\u5217\u8868",
-                    "items": {},
-                    "title": "Videos List",
-                    "type": "array"
-                }
-            },
-            "required": [
-                "videos_list"
-            ],
-            "title": "OutputModel",
-            "type": "object"
-        },
-        "secrets_schema": {
-            "description": "Secrets data for YoutubeListVideosPiece",
-            "properties": {
-                "YOUTUBE_API_KEY": {
-                    "description": "Youtube Data API\u5bc6\u94a5",
-                    "title": "Youtube Api Key",
-                    "type": "string"
-                }
-            },
-            "required": [
-                "YOUTUBE_API_KEY"
-            ],
-            "title": "SecretsModel",
-            "type": "object"
-        },
-        "source_url": "https://github.com/Mockingbird1234/trusted_data_social_media_domino_pieces/tree/main/pieces/YoutubeListVideosPiece"
-    },
-    "ImgurImageUploaderPiece": {
-        "name": "ImgurImageUploaderPiece",
-        "dependency": {
-            "dockerfile": null,
-            "requirements_file": "requirements.txt"
-        },
-        "tags": [],
-        "style": {
-            "node_label": "Imgur\u56fe\u7247\u4e0a\u4f20",
-            "node_type": "default",
-            "node_style": {
-                "backgroundColor": "#ebebeb"
-            },
-            "useIcon": true,
-            "icon_class_name": "fa-solid:file-upload",
-            "iconStyle": {
-                "cursor": "pointer"
-            }
-        },
-        "description": "\u5c06\u56fe\u7247\u4e0a\u4f20\u5230Imgur",
-        "input_schema": {
-            "description": "ImgurImageUploaderPiece input model",
-            "properties": {
-                "image_path": {
-                    "description": "\u56fe\u50cf\u8def\u5f84",
-                    "title": "\u56fe\u50cf\u8def\u5f84",
-                    "type": "string"
-                },
-                "image_title": {
-                    "anyOf": [
-                        {
-                            "type": "string"
-                        },
-                        {
-                            "type": "null"
-                        }
-                    ],
-                    "default": null,
-                    "description": "\u56fe\u50cf\u6807\u9898",
-                    "title": "\u56fe\u50cf\u6807\u9898"
-                },
-                "image_description": {
-                    "anyOf": [
-                        {
-                            "type": "string"
-                        },
-                        {
-                            "type": "null"
-                        }
-                    ],
-                    "default": null,
-                    "description": "\u56fe\u50cf\u63cf\u8ff0",
-                    "title": "\u56fe\u50cf\u63cf\u8ff0"
-                },
-                "id_as_output": {
-                    "default": true,
-                    "description": "\u5982\u679c\u4e3atrue\uff0c\u5c06\u8fd4\u56de\u56fe\u50cfID\u4f5c\u4e3a\u8f93\u51fa",
-                    "title": "\u8f93\u51fa\u56fe\u50cfID",
-                    "type": "boolean"
-                },
-                "title_as_output": {
-                    "default": true,
-                    "description": "\u5982\u679c\u4e3atrue\uff0c\u5c06\u8fd4\u56de\u56fe\u50cf\u6807\u9898\u4f5c\u4e3a\u8f93\u51fa",
-                    "title": "\u8f93\u51fa\u56fe\u50cf\u6807\u9898",
-                    "type": "boolean"
-                },
-                "description_as_output": {
-                    "default": true,
-                    "description": "\u5982\u679c\u4e3atrue\uff0c\u5c06\u8fd4\u56de\u56fe\u50cf\u63cf\u8ff0\u4f5c\u4e3a\u8f93\u51fa",
-                    "title": "\u8f93\u51fa\u56fe\u50cf\u63cf\u8ff0",
-                    "type": "boolean"
-                },
-                "delete_hash_as_output": {
-                    "default": true,
-                    "description": "\u5982\u679c\u4e3atrue\uff0c\u5c06\u8fd4\u56de\u56fe\u50cf\u5220\u9664\u54c8\u5e0c\u503c\u4f5c\u4e3a\u8f93\u51fa",
-                    "title": "\u8f93\u51fa\u5220\u9664\u54c8\u5e0c\u503c",
-                    "type": "boolean"
-                },
-                "url_as_output": {
-                    "default": true,
-                    "description": "\u5982\u679c\u4e3atrue\uff0c\u5c06\u8fd4\u56de\u56fe\u50cf\u94fe\u63a5\u4f5c\u4e3a\u8f93\u51fa",
-                    "title": "\u8f93\u51fa\u56fe\u50cf\u94fe\u63a5",
-                    "type": "boolean"
-                }
-            },
-            "required": [
-                "image_path"
-            ],
-            "title": "InputModel",
-            "type": "object"
-        },
-        "output_schema": {
-            "description": "ImgurImageUploaderPiece output model",
-            "properties": {
-                "image_id": {
-                    "default": "",
-                    "description": "\u56fe\u50cfID",
-                    "title": "Image Id",
-                    "type": "string"
-                },
-                "image_title": {
-                    "default": "",
-                    "description": "\u56fe\u50cf\u6807\u9898",
-                    "title": "Image Title",
-                    "type": "string"
-                },
-                "image_description": {
-                    "default": "",
-                    "description": "\u56fe\u50cf\u63cf\u8ff0",
-                    "title": "Image Description",
-                    "type": "string"
-                },
-                "image_delete_hash": {
-                    "description": "\u4e0a\u4f20\u56fe\u50cf\u7684\u5220\u9664\u54c8\u5e0c\u503c",
-                    "title": "Image Delete Hash",
-                    "type": "string"
-                },
-                "image_url": {
-                    "default": null,
-                    "description": "\u4e0a\u4f20\u56fe\u50cf\u7684URL",
-                    "title": "Image Url",
-                    "type": "string"
-                }
-            },
-            "required": [
-                "image_delete_hash"
-            ],
-            "title": "OutputModel",
-            "type": "object"
-        },
-        "secrets_schema": {
-            "description": "ImgurImageUploaderPiece secrets model",
-            "properties": {
-                "IMGUR_CLIENT_ID": {
-                    "description": "Imgur\u5e94\u7528\u7684\u5ba2\u6237\u7aefID",
-                    "title": "Imgur Client Id",
-                    "type": "string"
-                }
-            },
-            "required": [
-                "IMGUR_CLIENT_ID"
-            ],
-            "title": "SecretsModel",
-            "type": "object"
-        },
-        "source_url": "https://github.com/Mockingbird1234/trusted_data_social_media_domino_pieces/tree/main/pieces/ImgurImageUploaderPiece"
-    },
     "InstagramGetMediaPiece": {
         "name": "InstagramGetMediaPiece",
         "dependency": {
@@ -1003,5 +218,790 @@
             "type": "object"
         },
         "source_url": "https://github.com/Mockingbird1234/trusted_data_social_media_domino_pieces/tree/main/pieces/InstagramGetMediaPiece"
+    },
+    "YoutubeDownloadPiece": {
+        "name": "YoutubeDownloadPiece",
+        "dependency": {
+            "dockerfile": "Dockerfile_youtube",
+            "requirements_file": null
+        },
+        "tags": [],
+        "style": {
+            "node_label": "Youtube\u4e0b\u8f7d",
+            "node_type": "default",
+            "node_style": {
+                "backgroundColor": "#ebebeb"
+            },
+            "useIcon": true,
+            "icon_class_name": "fa-solid:download",
+            "iconStyle": {
+                "cursor": "pointer"
+            }
+        },
+        "description": "\u4eceYouTube\u89c6\u9891\u4e0b\u8f7d\u97f3\u9891\u6216\u89c6\u9891\u6587\u4ef6",
+        "container_resources": {
+            "requests": {
+                "cpu": 100,
+                "memory": 128
+            },
+            "limits": {
+                "cpu": 500,
+                "memory": 512
+            }
+        },
+        "input_schema": {
+            "$defs": {
+                "OutputTypeType": {
+                    "enum": [
+                        "audio",
+                        "video"
+                    ],
+                    "title": "OutputTypeType",
+                    "type": "string"
+                }
+            },
+            "description": "Input data for YoutubeDownloadPiece",
+            "properties": {
+                "url": {
+                    "description": "\u8981\u4e0b\u8f7d\u7684\u89c6\u9891\u7684URL",
+                    "title": "\u89c6\u9891URL",
+                    "type": "string"
+                },
+                "output_type": {
+                    "allOf": [
+                        {
+                            "$ref": "#/$defs/OutputTypeType"
+                        }
+                    ],
+                    "default": "audio",
+                    "description": "\u8981\u4e0b\u8f7d\u7684\u8f93\u51fa\u6587\u4ef6\u7c7b\u578b",
+                    "title": "\u8f93\u51fa\u6587\u4ef6\u7c7b\u578b"
+                }
+            },
+            "required": [
+                "url"
+            ],
+            "title": "InputModel",
+            "type": "object"
+        },
+        "output_schema": {
+            "description": "Output data for YoutubeDownloadPiece",
+            "properties": {
+                "message": {
+                    "default": "",
+                    "description": "\u8981\u8bb0\u5f55\u7684\u8f93\u51fa\u6d88\u606f",
+                    "title": "Message",
+                    "type": "string"
+                },
+                "file_path": {
+                    "description": "\u4e0b\u8f7d\u6587\u4ef6\u7684\u8def\u5f84",
+                    "title": "File Path",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "file_path"
+            ],
+            "title": "OutputModel",
+            "type": "object"
+        },
+        "secrets_schema": null,
+        "source_url": "https://github.com/Mockingbird1234/trusted_data_social_media_domino_pieces/tree/main/pieces/YoutubeDownloadPiece"
+    },
+    "EmailSenderPiece": {
+        "name": "EmailSenderPiece",
+        "dependency": {
+            "dockerfile": null,
+            "requirements_file": null
+        },
+        "tags": [],
+        "style": {
+            "node_label": "\u90ae\u4ef6\u53d1\u9001",
+            "node_type": "default",
+            "node_style": {
+                "backgroundColor": "#ebebeb"
+            },
+            "useIcon": true,
+            "icon_class_name": "fa-solid:envelope",
+            "iconStyle": {
+                "cursor": "pointer"
+            },
+            "use_icon": true
+        },
+        "description": "\u53d1\u9001\u7535\u5b50\u90ae\u4ef6",
+        "container_resources": {
+            "use_gpu": false,
+            "requests": {
+                "cpu": 100,
+                "memory": 128
+            },
+            "limits": {
+                "cpu": 500,
+                "memory": 200
+            }
+        },
+        "input_schema": {
+            "$defs": {
+                "InnerArgModel": {
+                    "description": "Inner argument model to use in the body and subject texts",
+                    "properties": {
+                        "arg_name": {
+                            "title": "Arg Name",
+                            "type": "string"
+                        },
+                        "arg_value": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "default": "arg value",
+                            "title": "Arg Value"
+                        }
+                    },
+                    "required": [
+                        "arg_name"
+                    ],
+                    "title": "InnerArgModel",
+                    "type": "object"
+                },
+                "ProviderType": {
+                    "enum": [
+                        "gmail",
+                        "outlook",
+                        "office365",
+                        "yahoo"
+                    ],
+                    "title": "ProviderType",
+                    "type": "string"
+                }
+            },
+            "description": "Input data for EmailSenderPiece",
+            "properties": {
+                "email_provider": {
+                    "allOf": [
+                        {
+                            "$ref": "#/$defs/ProviderType"
+                        }
+                    ],
+                    "default": "gmail",
+                    "description": "\u8981\u4f7f\u7528\u7684\u90ae\u4ef6\u63d0\u4f9b\u5546",
+                    "title": "\u90ae\u4ef6\u63d0\u4f9b\u5546"
+                },
+                "email_receivers": {
+                    "description": "\u90ae\u4ef6\u63a5\u6536\u8005\uff0c\u4ee5\u9017\u53f7\u5206\u9694",
+                    "title": "\u90ae\u4ef6\u63a5\u6536\u8005",
+                    "type": "string"
+                },
+                "email_subject": {
+                    "description": "\u90ae\u4ef6\u4e3b\u9898",
+                    "title": "\u90ae\u4ef6\u4e3b\u9898",
+                    "type": "string"
+                },
+                "subject_args": {
+                    "anyOf": [
+                        {
+                            "items": {
+                                "$ref": "#/$defs/InnerArgModel"
+                            },
+                            "type": "array"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "\u8981\u63d2\u5165\u90ae\u4ef6\u4e3b\u9898\u7684\u53c2\u6570\u5217\u8868",
+                    "title": "\u4e3b\u9898\u53c2\u6570"
+                },
+                "email_body": {
+                    "description": "\u90ae\u4ef6\u6b63\u6587",
+                    "title": "\u90ae\u4ef6\u6b63\u6587",
+                    "type": "string"
+                },
+                "body_args": {
+                    "anyOf": [
+                        {
+                            "items": {
+                                "$ref": "#/$defs/InnerArgModel"
+                            },
+                            "type": "array"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "\u8981\u63d2\u5165\u90ae\u4ef6\u6b63\u6587\u7684\u53c2\u6570\u5217\u8868",
+                    "title": "\u6b63\u6587\u53c2\u6570"
+                },
+                "attachment_path": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "\u9644\u4ef6\u6587\u4ef6\u8def\u5f84",
+                    "title": "\u9644\u4ef6\u8def\u5f84"
+                }
+            },
+            "required": [
+                "email_receivers",
+                "email_subject",
+                "email_body"
+            ],
+            "title": "InputModel",
+            "type": "object"
+        },
+        "output_schema": {
+            "description": "Output data for EmailSenderPiece",
+            "properties": {
+                "message": {
+                    "default": "",
+                    "description": "\u8f93\u51fa\u65e5\u5fd7\u6d88\u606f",
+                    "title": "Message",
+                    "type": "string"
+                },
+                "success": {
+                    "description": "\u90ae\u4ef6\u53d1\u9001\u4efb\u52a1\u7684\u7ed3\u679c",
+                    "title": "Success",
+                    "type": "boolean"
+                },
+                "error": {
+                    "default": "",
+                    "description": "\u9519\u8bef\u6d88\u606f\uff08\u5982\u679c\u6709\uff09",
+                    "title": "Error",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "success"
+            ],
+            "title": "OutputModel",
+            "type": "object"
+        },
+        "secrets_schema": {
+            "description": "Secrets data for EmailSenderPiece",
+            "properties": {
+                "EMAIL_SENDER_ACCOUNT": {
+                    "description": "\u90ae\u4ef6\u53d1\u9001\u8005\u8d26\u6237",
+                    "title": "Email Sender Account",
+                    "type": "string"
+                },
+                "EMAIL_SENDER_PASSWORD": {
+                    "description": "\u90ae\u4ef6\u53d1\u9001\u8005\u5bc6\u7801",
+                    "title": "Email Sender Password",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "EMAIL_SENDER_ACCOUNT",
+                "EMAIL_SENDER_PASSWORD"
+            ],
+            "title": "SecretsModel",
+            "type": "object"
+        },
+        "source_url": "https://github.com/Mockingbird1234/trusted_data_social_media_domino_pieces/tree/main/pieces/EmailSenderPiece"
+    },
+    "YoutubeListVideosPiece": {
+        "name": "YoutubeListVideosPiece",
+        "dependency": {
+            "dockerfile": "Dockerfile_youtube",
+            "requirements_file": null
+        },
+        "tags": [],
+        "style": {
+            "node_label": "Youtube\u89c6\u9891\u5217\u8868",
+            "node_type": "default",
+            "node_style": {
+                "backgroundColor": "#ebebeb"
+            },
+            "useIcon": true,
+            "icon_class_name": "fa-brands:youtube",
+            "iconStyle": {
+                "cursor": "pointer"
+            }
+        },
+        "description": "\u5217\u51faYouTube\u9891\u9053\u7684\u89c6\u9891",
+        "container_resources": {
+            "requests": {
+                "cpu": 100,
+                "memory": 128
+            },
+            "limits": {
+                "cpu": 500,
+                "memory": 512
+            }
+        },
+        "input_schema": {
+            "$defs": {
+                "OrderBy": {
+                    "description": "The order in which the videos are returned.",
+                    "enum": [
+                        "date",
+                        "rating",
+                        "relevance",
+                        "title",
+                        "viewCount"
+                    ],
+                    "title": "OrderBy",
+                    "type": "string"
+                },
+                "VideoDuration": {
+                    "description": "The duration of the video.",
+                    "enum": [
+                        "any",
+                        "long",
+                        "medium",
+                        "short"
+                    ],
+                    "title": "VideoDuration",
+                    "type": "string"
+                }
+            },
+            "description": "Input data for YoutubeListVideosPiece",
+            "properties": {
+                "channel_username": {
+                    "default": null,
+                    "description": "Youtube\u9891\u9053\u7684\u7528\u6237\u540d",
+                    "title": "\u9891\u9053\u7528\u6237\u540d",
+                    "type": "string"
+                },
+                "max_videos": {
+                    "default": 10,
+                    "description": "\u8981\u8fd4\u56de\u7684\u6700\u5927\u89c6\u9891\u6570\u91cf",
+                    "exclusiveMinimum": 0,
+                    "title": "\u6700\u5927\u89c6\u9891\u6570\u91cf",
+                    "type": "integer"
+                },
+                "published_at_or_after": {
+                    "anyOf": [
+                        {
+                            "format": "date",
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "\u7b5b\u9009\u5728\u6307\u5b9a\u65e5\u671f\u6216\u4e4b\u540e\u521b\u5efa\u7684\u89c6\u9891",
+                    "title": "\u53d1\u5e03\u65e5\u671f\u4e4b\u540e"
+                },
+                "published_at_or_before": {
+                    "anyOf": [
+                        {
+                            "format": "date",
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "\u7b5b\u9009\u5728\u6307\u5b9a\u65e5\u671f\u6216\u4e4b\u524d\u521b\u5efa\u7684\u89c6\u9891",
+                    "title": "\u53d1\u5e03\u65e5\u671f\u4e4b\u524d"
+                },
+                "order_by": {
+                    "allOf": [
+                        {
+                            "$ref": "#/$defs/OrderBy"
+                        }
+                    ],
+                    "default": "date",
+                    "description": "\u89c6\u9891\u8fd4\u56de\u7684\u6392\u5e8f\u65b9\u5f0f",
+                    "title": "\u6392\u5e8f\u65b9\u5f0f"
+                },
+                "video_duration": {
+                    "allOf": [
+                        {
+                            "$ref": "#/$defs/VideoDuration"
+                        }
+                    ],
+                    "default": "any",
+                    "description": "\u89c6\u9891\u7684\u65f6\u957f",
+                    "title": "\u89c6\u9891\u65f6\u957f"
+                },
+                "return_only_urls": {
+                    "default": false,
+                    "description": "\u5982\u679c\u4e3aTrue,\u5219\u4ec5\u8fd4\u56de\u89c6\u9891\u7684URL",
+                    "title": "\u4ec5\u8fd4\u56deURL",
+                    "type": "boolean"
+                }
+            },
+            "title": "InputModel",
+            "type": "object"
+        },
+        "output_schema": {
+            "description": "Output data for YoutubeListVideosPiece",
+            "properties": {
+                "message": {
+                    "default": "",
+                    "description": "\u8981\u8bb0\u5f55\u7684\u8f93\u51fa\u6d88\u606f",
+                    "title": "Message",
+                    "type": "string"
+                },
+                "videos_list": {
+                    "description": "\u5305\u542b\u89c6\u9891\u4fe1\u606f\u7684\u5217\u8868",
+                    "items": {},
+                    "title": "Videos List",
+                    "type": "array"
+                }
+            },
+            "required": [
+                "videos_list"
+            ],
+            "title": "OutputModel",
+            "type": "object"
+        },
+        "secrets_schema": {
+            "description": "Secrets data for YoutubeListVideosPiece",
+            "properties": {
+                "YOUTUBE_API_KEY": {
+                    "description": "Youtube Data API\u5bc6\u94a5",
+                    "title": "Youtube Api Key",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "YOUTUBE_API_KEY"
+            ],
+            "title": "SecretsModel",
+            "type": "object"
+        },
+        "source_url": "https://github.com/Mockingbird1234/trusted_data_social_media_domino_pieces/tree/main/pieces/YoutubeListVideosPiece"
+    },
+    "InstagramPostImagePiece": {
+        "name": "InstagramPostImagePiece",
+        "dependency": {
+            "dockerfile": null,
+            "requirements_file": null
+        },
+        "tags": [
+            "Instagram"
+        ],
+        "style": {
+            "node_label": "Instagram\u53d1\u5e03\u56fe\u7247",
+            "node_type": "default",
+            "node_style": {
+                "backgroundColor": "#b3cde8"
+            },
+            "useIcon": true,
+            "icon_class_name": "fa-brands:instagram",
+            "iconStyle": {
+                "cursor": "pointer"
+            }
+        },
+        "description": "\u5c06\u56fe\u7247\u53d1\u5e03\u5230Instagram\u8d26\u6237",
+        "input_schema": {
+            "description": "InstagramPostImagePiece input model",
+            "properties": {
+                "image_url": {
+                    "description": "\u56fe\u7247\u7684\u516c\u5f00URL",
+                    "title": "\u56fe\u7247URL",
+                    "type": "string"
+                },
+                "caption": {
+                    "default": "",
+                    "description": "\u5e16\u5b50\u6807\u9898",
+                    "title": "\u5e16\u5b50\u6807\u9898",
+                    "type": "string"
+                },
+                "hashtags": {
+                    "default": [],
+                    "description": "\u9644\u52a0\u5230\u6807\u9898\u5e95\u90e8\u7684\u53ef\u9009\u6807\u7b7e",
+                    "items": {
+                        "type": "string"
+                    },
+                    "title": "\u6807\u7b7e",
+                    "type": "array"
+                },
+                "facebook_page_name": {
+                    "description": "\u8fde\u63a5\u5230Instagram\u8d26\u6237\u7684Facebook\u9875\u9762",
+                    "title": "Facebook\u9875\u9762\u540d\u79f0",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "image_url",
+                "facebook_page_name"
+            ],
+            "title": "InputModel",
+            "type": "object"
+        },
+        "output_schema": {
+            "description": "InstagramPostImagePiece output model",
+            "properties": {
+                "message": {
+                    "default": "",
+                    "description": "\u8981\u8bb0\u5f55\u7684\u8f93\u51fa\u6d88\u606f",
+                    "title": "Message",
+                    "type": "string"
+                },
+                "post_id": {
+                    "description": "\u5e16\u5b50ID",
+                    "title": "Post Id",
+                    "type": "string"
+                },
+                "post_link": {
+                    "description": "\u5e16\u5b50\u94fe\u63a5",
+                    "title": "Post Link",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "post_id",
+                "post_link"
+            ],
+            "title": "OutputModel",
+            "type": "object"
+        },
+        "secrets_schema": {
+            "description": "InstagramPostImagePiece secrets model",
+            "properties": {
+                "INSTAGRAM_APP_ID": {
+                    "description": "\u6765\u81eaFacebook\u5e94\u7528\u7684ID",
+                    "title": "Instagram App Id",
+                    "type": "string"
+                },
+                "INSTAGRAM_APP_SECRET": {
+                    "description": "\u6765\u81eaFacebook\u5e94\u7528\u7684\u5bc6\u94a5",
+                    "title": "Instagram App Secret",
+                    "type": "string"
+                },
+                "INSTAGRAM_ACCESS_TOKEN": {
+                    "description": "\u4eceFacebook\u5e94\u7528\u83b7\u53d6\u7684\u8bbf\u95ee\u4ee4\u724c",
+                    "title": "Instagram Access Token",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "INSTAGRAM_APP_ID",
+                "INSTAGRAM_APP_SECRET",
+                "INSTAGRAM_ACCESS_TOKEN"
+            ],
+            "title": "SecretsModel",
+            "type": "object"
+        },
+        "source_url": "https://github.com/Mockingbird1234/trusted_data_social_media_domino_pieces/tree/main/pieces/InstagramPostImagePiece"
+    },
+    "ImgurImageUploaderPiece": {
+        "name": "ImgurImageUploaderPiece",
+        "dependency": {
+            "dockerfile": null,
+            "requirements_file": "requirements.txt"
+        },
+        "tags": [],
+        "style": {
+            "node_label": "Imgur\u56fe\u7247\u4e0a\u4f20",
+            "node_type": "default",
+            "node_style": {
+                "backgroundColor": "#ebebeb"
+            },
+            "useIcon": true,
+            "icon_class_name": "fa-solid:file-upload",
+            "iconStyle": {
+                "cursor": "pointer"
+            }
+        },
+        "description": "\u5c06\u56fe\u7247\u4e0a\u4f20\u5230Imgur",
+        "input_schema": {
+            "description": "ImgurImageUploaderPiece input model",
+            "properties": {
+                "image_path": {
+                    "description": "\u56fe\u50cf\u8def\u5f84",
+                    "title": "\u56fe\u50cf\u8def\u5f84",
+                    "type": "string"
+                },
+                "image_title": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "\u56fe\u50cf\u6807\u9898",
+                    "title": "\u56fe\u50cf\u6807\u9898"
+                },
+                "image_description": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "\u56fe\u50cf\u63cf\u8ff0",
+                    "title": "\u56fe\u50cf\u63cf\u8ff0"
+                },
+                "id_as_output": {
+                    "default": true,
+                    "description": "\u5982\u679c\u4e3atrue\uff0c\u5c06\u8fd4\u56de\u56fe\u50cfID\u4f5c\u4e3a\u8f93\u51fa",
+                    "title": "\u8f93\u51fa\u56fe\u50cfID",
+                    "type": "boolean"
+                },
+                "title_as_output": {
+                    "default": true,
+                    "description": "\u5982\u679c\u4e3atrue\uff0c\u5c06\u8fd4\u56de\u56fe\u50cf\u6807\u9898\u4f5c\u4e3a\u8f93\u51fa",
+                    "title": "\u8f93\u51fa\u56fe\u50cf\u6807\u9898",
+                    "type": "boolean"
+                },
+                "description_as_output": {
+                    "default": true,
+                    "description": "\u5982\u679c\u4e3atrue\uff0c\u5c06\u8fd4\u56de\u56fe\u50cf\u63cf\u8ff0\u4f5c\u4e3a\u8f93\u51fa",
+                    "title": "\u8f93\u51fa\u56fe\u50cf\u63cf\u8ff0",
+                    "type": "boolean"
+                },
+                "delete_hash_as_output": {
+                    "default": true,
+                    "description": "\u5982\u679c\u4e3atrue\uff0c\u5c06\u8fd4\u56de\u56fe\u50cf\u5220\u9664\u54c8\u5e0c\u503c\u4f5c\u4e3a\u8f93\u51fa",
+                    "title": "\u8f93\u51fa\u5220\u9664\u54c8\u5e0c\u503c",
+                    "type": "boolean"
+                },
+                "url_as_output": {
+                    "default": true,
+                    "description": "\u5982\u679c\u4e3atrue\uff0c\u5c06\u8fd4\u56de\u56fe\u50cf\u94fe\u63a5\u4f5c\u4e3a\u8f93\u51fa",
+                    "title": "\u8f93\u51fa\u56fe\u50cf\u94fe\u63a5",
+                    "type": "boolean"
+                }
+            },
+            "required": [
+                "image_path"
+            ],
+            "title": "InputModel",
+            "type": "object"
+        },
+        "output_schema": {
+            "description": "ImgurImageUploaderPiece output model",
+            "properties": {
+                "image_id": {
+                    "default": "",
+                    "description": "\u56fe\u50cfID",
+                    "title": "Image Id",
+                    "type": "string"
+                },
+                "image_title": {
+                    "default": "",
+                    "description": "\u56fe\u50cf\u6807\u9898",
+                    "title": "Image Title",
+                    "type": "string"
+                },
+                "image_description": {
+                    "default": "",
+                    "description": "\u56fe\u50cf\u63cf\u8ff0",
+                    "title": "Image Description",
+                    "type": "string"
+                },
+                "image_delete_hash": {
+                    "description": "\u4e0a\u4f20\u56fe\u50cf\u7684\u5220\u9664\u54c8\u5e0c\u503c",
+                    "title": "Image Delete Hash",
+                    "type": "string"
+                },
+                "image_url": {
+                    "default": null,
+                    "description": "\u4e0a\u4f20\u56fe\u50cf\u7684URL",
+                    "title": "Image Url",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "image_delete_hash"
+            ],
+            "title": "OutputModel",
+            "type": "object"
+        },
+        "secrets_schema": {
+            "description": "ImgurImageUploaderPiece secrets model",
+            "properties": {
+                "IMGUR_CLIENT_ID": {
+                    "description": "Imgur\u5e94\u7528\u7684\u5ba2\u6237\u7aefID",
+                    "title": "Imgur Client Id",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "IMGUR_CLIENT_ID"
+            ],
+            "title": "SecretsModel",
+            "type": "object"
+        },
+        "source_url": "https://github.com/Mockingbird1234/trusted_data_social_media_domino_pieces/tree/main/pieces/ImgurImageUploaderPiece"
+    },
+    "ImgurDeleteImagePiece": {
+        "name": "ImgurDeleteImagePiece",
+        "dependency": {
+            "dockerfile": null,
+            "requirements_file": "requirements.txt"
+        },
+        "tags": [],
+        "style": {
+            "node_label": "Imgur\u56fe\u7247\u5220\u9664",
+            "node_type": "default",
+            "node_style": {
+                "backgroundColor": "#ebebeb"
+            },
+            "useIcon": true,
+            "icon_class_name": "uil:image-slash",
+            "iconStyle": {
+                "cursor": "pointer"
+            }
+        },
+        "description": "\u4eceImgur\u5220\u9664\u56fe\u7247",
+        "input_schema": {
+            "description": "ImgurDeleteImagePiece input model",
+            "properties": {
+                "image_delete_hash": {
+                    "description": "\u8981\u5220\u9664\u7684\u56fe\u50cf\u7684\u5220\u9664\u54c8\u5e0c\u503c",
+                    "title": "\u56fe\u50cf\u5220\u9664\u54c8\u5e0c\u503c",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "image_delete_hash"
+            ],
+            "title": "InputModel",
+            "type": "object"
+        },
+        "output_schema": {
+            "description": "ImgurDeleteImagePiece output model",
+            "properties": {
+                "deletion_status": {
+                    "default": null,
+                    "description": "\u5220\u9664\u72b6\u6001",
+                    "title": "Deletion Status",
+                    "type": "integer"
+                }
+            },
+            "title": "OutputModel",
+            "type": "object"
+        },
+        "secrets_schema": {
+            "description": "ImgurDeleteImagePiece secrets model",
+            "properties": {
+                "IMGUR_ACCESS_TOKEN": {
+                    "description": "Imgur\u5e94\u7528\u7684\u7528\u6237\u8bbf\u95ee\u4ee4\u724c",
+                    "title": "Imgur Access Token",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "IMGUR_ACCESS_TOKEN"
+            ],
+            "title": "SecretsModel",
+            "type": "object"
+        },
+        "source_url": "https://github.com/Mockingbird1234/trusted_data_social_media_domino_pieces/tree/main/pieces/ImgurDeleteImagePiece"
     }
 }
